@@ -1,3 +1,4 @@
+import { failureAdvice } from '../../api/http'
 import type { LiveWeather, Place } from '../../api/types'
 import { ErrorNotice } from '../../components/ErrorNotice'
 import { Loading } from '../../components/Loading'
@@ -41,7 +42,7 @@ export function WeatherView(props: WeatherViewProps) {
   if (live.isError) {
     return (
       <ErrorNotice
-        message={`The weather for ${props.place.name} couldn’t be loaded. Check your connection and try again.`}
+        message={`The weather for ${props.place.name} couldn’t be loaded. ${failureAdvice(live.error)}`}
         onRetry={() => void live.refetch()}
         retrying={live.isFetching}
       />

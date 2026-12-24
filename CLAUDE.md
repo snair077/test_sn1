@@ -76,7 +76,7 @@ Things that are easy to get wrong:
 - **Search.** One character returns nothing, two match exact names only, three or more match prefixes. Start at two characters and debounce by 300 ms. Treat a missing `results` field as no matches.
 - **Errors.** Bad parameters return HTTP 400 with `{"error": true, "reason": "..."}`. Log the reason, and show the user a plain message with a retry button.
 - **Weather codes.** `weather_code` is a WMO code. Map codes to labels and icons in one file in `src/lib/`, use `is_day` for day and night icons, and give unknown codes a fallback.
-- **Limits.** The free tier allows 600 calls a minute, 5,000 an hour and 10,000 a day. Cache by place and date. Requests are always metric and units are converted in `src/lib/units.ts`, so switching units needs no request.
+- **Limits.** Going over returns HTTP 429, and the app says so instead of blaming the connection. The free tier allows 600 calls a minute, 5,000 an hour and 10,000 a day. Cache by place and date. Requests are always metric and units are converted in `src/lib/units.ts`, so switching units needs no request.
 - **Licence.** Data is CC BY 4.0, so keep a visible "Weather data by Open-Meteo.com" link. Ads, subscriptions or commercial use need a paid plan, and its key must not ship in browser code.
 
 ## Interface rules

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { failureAdvice } from '../../api/http'
 import type { Conditions } from '../../api/types'
 import { ErrorNotice } from '../../components/ErrorNotice'
 import { Loading } from '../../components/Loading'
@@ -9,7 +10,13 @@ import { describeWeather } from '../../lib/weatherCodes'
 
 interface HourlyOutlookProps {
   date: string
-  hours: { data?: Conditions[]; isError: boolean; isFetching: boolean; refetch: () => unknown }
+  hours: {
+    data?: Conditions[]
+    error: unknown
+    isError: boolean
+    isFetching: boolean
+    refetch: () => unknown
+  }
   /** Null when live weather is showing. */
   selectedHour: number | null
   /** The hour it is now at the place, or null when another date is showing. */
@@ -86,7 +93,7 @@ export function HourlyOutlook({
     if (hours.isError) {
       return (
         <ErrorNotice
-          message="The hourly weather for this date couldn’t be loaded."
+          message={`The hourly weather for this date couldn’t be loaded. ${failureAdvice(hours.error)}`}
           onRetry={() => void hours.refetch()}
           retrying={hours.isFetching}
         />

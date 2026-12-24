@@ -162,6 +162,15 @@ it('shows a retry when the weather fails to load', async () => {
   expect(await conditions()).toHaveTextContent('20°C')
 })
 
+it('explains a reached request limit', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  server.use(http.get(FORECAST_URL, () => HttpResponse.json({ error: true, reason: 'limit' }, { status: 429 })))
+  renderApp(AUCKLAND_URL)
+  const alert = await screen.findByRole('alert')
+  expect(alert).toHaveTextContent('The weather service has reached its request limit')
+  expect(alert).not.toHaveTextContent('connection')
+})
+
 it('refreshes after 15 minutes and keeps the old reading if that fails', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
   let temperature = 20

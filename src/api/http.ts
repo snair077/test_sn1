@@ -8,6 +8,13 @@ export class WeatherApiError extends Error {
   }
 }
 
+/** What the user can do about a failed request, in plain words. */
+export function failureAdvice(error: unknown): string {
+  return error instanceof WeatherApiError && error.status === 429
+    ? 'The weather service has reached its request limit. Try again later.'
+    : 'Check your connection and try again.'
+}
+
 export type QueryParams = Record<string, string | number>
 
 function reasonFrom(body: unknown): string | undefined {
